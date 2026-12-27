@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "category": "SESSION_LIFECYCLE",
+    "title": "Short Session Rotation (116s) Explodes Speaker IDs",
+    "observed_failure": "Rotating live ASR every ~116s forces ~44 resets in an 86-minute call, resetting speaker_0/1 labels and inflating speaker counts up to 160 speakers while breaking attribution.",
+    "production_v13_fix": "Extended live sessions to 900s with 90s heartbeat leases for metering and resilience, never wiping committed turns on mid-call reconnects."
+  },
+  {
+    "id": 2,
+    "category": "LANGUAGE_ROUTING",
+    "title": "Unconstrained 99-Language multilang_mode=true Hallucinates Vietnamese",
+    "observed_failure": "Cantonese's six contour tones overlap acoustically with Vietnamese lexical tones. Unconstrained 99-language detection repeatedly triggers spontaneous Vietnamese hallucinations on pauses and particles.",
+    "production_v13_fix": "Explicitly pin language_code=yue + secondary en and keep unconstrained multilang_mode=true disabled on Cantonese streams."
+  },
+  {
+    "id": 3,
+    "category": "VAD_TUNING",
+    "title": "Over-Aggressive VAD (<0.95s) Clips Cantonese Sentence Heads",
+    "observed_failure": "Tightening VAD silence thresholds below 0.95s slices off soft Cantonese sentence-initial syllables and triggers formal Mandarin vocabulary drift.",
+    "production_v13_fix": "Locked calibrated v13 VAD baseline (vad_silence_threshold_secs=1.15s, min_speech_duration_ms=200ms, vad_threshold=0.55), achieving 0 sentence-head losses."
+  },
+  {
+    "id": 4,
+    "category": "KEYTERM_INJECTION",
+    "title": "Naive Batch Keyterm Injection Triggers Yale Romanization (+20% Cost)",
+    "observed_failure": "Stuffing mixed Latin/CJK keyterm lists into Cantonese batch ASR destabilizes decoding—triggering full-paragraph Yale Romanization explosions, token loops, and a +20% API surcharge.",
+    "production_v13_fix": "Removed ASR-layer keyterm stuffing (0 phrase loops) and moved domain accuracy downstream to post-ASR document-grounded LLM polish using pre-meeting PDF/PPT context."
+  },
+  {
+    "id": 5,
+    "category": "REAL_TIME_AGC",
+    "title": "Aggressive Live AGC Cuts English Recall by 12.6–16.3 pp",
+    "observed_failure": "Raising live AGC (maxGain >= 7.0 or even peak-guarded gentle gain curves) introduces soft-limiting transients that distort English fricatives—dropping English code-switch recall by 12.6–16.3 pp and increasing far-field dropped clauses from 4 to 11.",
+    "production_v13_fix": "Locked conservative live AGC defaults (speechGateMultiplier=2.2, maxNoiseFloor=0.012, 0 hard clips) and shifted far-field recovery post-recording via two-pass -20 LUFS leveling + targeted audio verification (+31.6 to +32.6 pp)."
+  },
+  {
+    "id": 6,
+    "category": "DEDUPLICATION",
+    "title": "Asymmetric Bigram Deduplication Swallows 50-Character Clauses",
+    "observed_failure": "Dividing bigram overlap by the shorter string causes a single-character commit to score ~0.8 against a 50-character clause containing that character—silently swallowing full sentences.",
+    "production_v13_fix": "Replaced asymmetric matching with symmetric bigram overlap requiring >=6 characters on both sides plus strict temporal overlap guards (start < prev.end)."
+  }
+]

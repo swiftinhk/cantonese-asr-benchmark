@@ -1,0 +1,17 @@
+[
+  {
+    "id": "synthetic_01",
+    "reference": "我哋下個禮拜要將個 API latency 壓低到 200ms 以下，係優先級最高嘅 task。",
+    "hypothesis": "我哋下個禮拜要將個 API latency 壓低到 200ms 以下，係優先級最高嘅 task。"
+  },
+  {
+    "id": "synthetic_02",
+    "reference": "呢個系統同客戶關係管理有關，唔係普通 dashboard 咁簡單。",
+    "hypothesis": "呢個系統同客戶關係管理有關，唔係普通 dashboard 咁簡單。"
+  },
+  {
+    "id": "synthetic_03",
+    "reference": "星期三朝早十點同 design team 做 final review，記得帶埋 Q1 deck。",
+    "hypothesis": "星期三朝早十點同 design team 做 final review，記得帶埋 Q1 deck。"
+  }
+]

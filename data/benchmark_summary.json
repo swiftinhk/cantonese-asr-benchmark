@@ -1,0 +1,90 @@
+{
+  "benchmark": "2027 Cantonese & Code-Switching AI ASR Benchmark",
+  "publisher": "WorkPrompt",
+  "report_url_en": "https://workprompt.app/en/benchmarks/cantonese-asr/",
+  "report_url_zh_hant": "https://workprompt.app/benchmarks/cantonese-asr/",
+  "updated_at": "2026-12-24",
+  "disclosure": "First-party internal engineering benchmarks measuring WorkPrompt's own production pipeline (legacy v12, standard batch, and current v13) across 10 SHA-256-locked anonymized recordings over 113+ logged runs. Not third-party certifications or competitor claims on unshared audio. Zero raw private audio or personal names are published.",
+  "corpus": {
+    "locked_fixtures": 10,
+    "logged_runs": "113+",
+    "do_not_repeat_entries": 16,
+    "modes": ["live", "replay", "batch", "dsp-audit", "polish/audio-verify"]
+  },
+  "scenarios": [
+    {
+      "id": "scenario_a_close_mic",
+      "name": "Scenario A — Close-Mic Voice Clip",
+      "description": "Single speaker, Cantonese + English code-switching; mirrors macOS digital ScreenCaptureKit audio capture.",
+      "baseline": {
+        "label": "Standard Batch",
+        "ground_truth_accuracy_pct": 90.5,
+        "english_recall_pct": 50.0
+      },
+      "production_v13": {
+        "ground_truth_accuracy_pct_range": [95.0, 96.8],
+        "english_recall_pct": 94.0,
+        "simplified_xi_leak_pct": 0.0,
+        "short_fragments_pct": 0.0,
+        "sentence_head_losses": 0,
+        "phrase_loops": 0,
+        "verify_latency_sec": 0.0
+      },
+      "delta": {
+        "ground_truth_pp_range": [4.5, 6.3],
+        "english_recall_pp": 44.0
+      }
+    },
+    {
+      "id": "scenario_b_multispeaker_room",
+      "name": "Scenario B — Multi-Speaker Conference Room",
+      "description": "300s near + far speakers (93.7% active speech) with 86 English code-switches and rapid turns.",
+      "baseline": {
+        "label": "Baseline v12",
+        "ground_truth_accuracy_pct": 62.9,
+        "english_recall_pct": 71.0,
+        "simplified_xi_leak_pct": 30.9,
+        "standard_batch_only_gt_pct": 52.7
+      },
+      "production_v13": {
+        "ground_truth_accuracy_pct": 82.0,
+        "english_recall_pct_range": [85.0, 92.0],
+        "simplified_xi_leak_pct": 0.0,
+        "sentence_head_losses": 0,
+        "phrase_loops": 0,
+        "verify_latency_sec": 8.9,
+        "verified_spans": 5
+      },
+      "delta": {
+        "ground_truth_pp": 19.1,
+        "simplified_xi_leak_pp": -30.9
+      }
+    },
+    {
+      "id": "scenario_c_far_field_boardroom",
+      "name": "Scenario C — Tough Far-Field 5–7 Speaker Room",
+      "description": "300s quiet boardroom (raw median RMS ~0.0026) with room reverberation.",
+      "baseline": {
+        "label": "Standard Batch",
+        "ground_truth_accuracy_pct": 34.9,
+        "english_recall_pct": 54.0,
+        "live_only_v13_gt_pct_range": [54.3, 56.2]
+      },
+      "production_v13": {
+        "label": "Live + Two-Pass -20 LUFS Leveled Verify",
+        "ground_truth_accuracy_pct_range": [66.5, 67.5],
+        "english_recall_pct": 85.0,
+        "simplified_xi_leak_pct": 0.0,
+        "sentence_head_losses": 0,
+        "phrase_loops": 0,
+        "verify_latency_sec": 8.9,
+        "verified_spans": 8
+      },
+      "delta": {
+        "ground_truth_pp_range": [31.6, 32.6],
+        "english_recall_pp": 31.0,
+        "lift_over_live_only_pp": 10.3
+      }
+    }
+  ]
+}
