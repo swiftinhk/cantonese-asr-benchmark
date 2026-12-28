@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this diagnostic scorer, methodology, or Cantonese-English ASR benchmark data in your work, please cite it as below."
+type: software
+title: "Cantonese & Code-Switching AI ASR Benchmark (Hong Kong Meetings)"
+version: 1.0.0
+date-released: 2026-12-28
+license: MIT
+authors:
+  - name: "SwiftInHK"
+    alias: "swiftinhk"
+    website: "https://workprompt.app/en/"
+repository-code: "https://github.com/swiftinhk/cantonese-asr-benchmark"
+url: "https://workprompt.app/en/benchmarks/cantonese-asr/"
+abstract: >-
+  Open evaluation methodology, zero-dependency Python diagnostic scorer, and
+  verified aggregate engineering metrics from 113+ logged regression runs across
+  10 SHA-256-locked audio fixtures measuring Hong Kong Cantonese and English
+  code-switching meeting speech recognition, orthography leak hygiene, and
+  real-time vs. offline acoustic processing trade-offs.
+keywords:
+  - cantonese
+  - asr
+  - speech-to-text
+  - code-switching
+  - benchmark
+  - hong-kong
+  - transcription
+  - evaluation
